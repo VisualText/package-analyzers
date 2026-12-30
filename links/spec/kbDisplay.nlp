@@ -8,6 +8,6 @@
 
 @CODE
 
-SaveKB("links.kbb",G("links"));
+SaveKB("links.kbb",G.links);
 
 @@CODE

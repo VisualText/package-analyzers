@@ -11,7 +11,7 @@
 @PRE
 <1,1> var("isscheme");
 @POST
-S("scheme")=N("isscheme",1);
+S.scheme=N1.isscheme;
 single();
 
 @RULES

@@ -8,7 +8,7 @@
 
 @PATH _ROOT _headerZone _LINE
 @POST
-AddLink(X("con",2),N("$text",1));
+AddLink(X2.con,N1.$text);
 
 @RULES
 _xNIL <-
@@ -16,7 +16,7 @@ _xNIL <-
 	@@
 
 @POST
-AddEmail(X("con",2),N("$text",1));
+AddEmail(X2.con,N1.$text);
 
 @RULES
 _xNIL <-
@@ -24,8 +24,8 @@ _xNIL <-
 	@@
 
 @POST
-S("con")=MakeCountCon(X("con",2),"Telephone");
-AddTelephone(S("con"),N(1));
+S.con=MakeCountCon(X2.con,"Telephone");
+AddTelephone(S.con,N1);
 
 @RULES
 _xNIL <-

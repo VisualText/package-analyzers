@@ -8,6 +8,6 @@
 
 @CODE
 
-SaveKB("telephones.kbb",G("telephone"));
+SaveKB("telephones.kbb",G.telephone);
 
 @@CODE

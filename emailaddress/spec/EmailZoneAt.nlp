@@ -27,7 +27,7 @@
 @NODES _ROOT
 
 @CHECK
-if (!strcontainsnocase(" dot ", " " + N("$text",3) + " "))
+if (!strcontainsnocase(" dot ", " " + N3.$text + " "))
 	fail();
 @RULES
 _EMAILZONE <-

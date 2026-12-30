@@ -20,7 +20,7 @@ _xNIL <-
 @PRE
 <4,4> var("country");
 @POST
-X("country",3)= N("country",4);
+X3.country= N4.country;
 
 @RULES
 _xNIL <-

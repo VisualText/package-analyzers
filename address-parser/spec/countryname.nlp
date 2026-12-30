@@ -10,7 +10,7 @@
 @PRE
 <2,2> var("country");
 @POST
-N("countryname",1)=N("$text",2);
+N1.countryname=N2.$text;
 @RULES
 _xNIL <-
 	_address	### (1)

@@ -7,5 +7,5 @@
 ###############################################
 
 @CODE
-DisplayKB(G("Links"),0);
+DisplayKB(G.Links,0);
 @@CODE

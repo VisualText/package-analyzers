@@ -7,6 +7,6 @@
 ###############################################
 @CODE
 
-DisplayKB(G("links"),1);
+DisplayKB(G.links,1);
 
 @@CODE

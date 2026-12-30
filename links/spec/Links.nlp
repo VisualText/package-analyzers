@@ -11,10 +11,10 @@
 <2,2> var("domain");
 <4,4> var("country");
 @POST
-X("link")=1;
-S("domain")=N("$text",2);
-S("country")=N("$text",4);
-S("countryname")=N("country",4);
+X.link=1;
+S.domain=N2.$text;
+S.country=N4.$text;
+S.countryname=N4.country;
 single();
 @RULES
 _domain<-
@@ -27,9 +27,9 @@ _domain<-
 @PRE
 <2,2> var("country");
 @POST
-X("link")=1;
-S("domain")=N("$text",2);
-S("countryname")=N("country",2);
+X.link=1;
+S.domain=N2.$text;
+S.countryname=N2.country;
 single();
 @RULES
 _domain<-
@@ -40,8 +40,8 @@ _domain<-
 @PRE
 <2,2> var("domain");
 @POST
-X("link")=1;
-S("domain")=N("$text",2);
+X.link=1;
+S.domain=N2.$text;
 single();
 @RULES
 _domain<-

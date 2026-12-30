@@ -16,9 +16,9 @@
 # country code of a following separated number, e.g. "+1 (212) ...",
 # is left for the NANP passes instead of being grabbed here).
 @CHECK
-L("cc") = IntlCountryCode(N("$text",2));
-if (L("cc")) {
-    if (strlength(N("$text",2)) > strlength(L("cc")))
+L.cc = IntlCountryCode(N2.$text);
+if (L.cc) {
+    if (strlength(N2.$text) > strlength(L.cc))
         succeed();
     else
         fail();
@@ -28,23 +28,23 @@ if (L("cc")) {
 @@CHECK
 
 @POST
-L("digits") = N("$text",2);
-L("cc")     = IntlCountryCode(L("digits"));
-L("nat")    = strpiece(L("digits"), strlength(L("cc")), strlength(L("digits"))-1);
-if (num(L("cc")) == 1 && strlength(L("nat")) == 10) {
+L.digits = N2.$text;
+L.cc     = IntlCountryCode(L.digits);
+L.nat    = strpiece(L.digits, strlength(L.cc), strlength(L.digits)-1);
+if (num(L.cc) == 1 && strlength(L.nat) == 10) {
     # NANP: +1 NNN NNN NNNN
-    S("country_code") = L("cc");
-    S("area")     = num(strpiece(L("nat"),0,2));
-    S("prefix")   = num(strpiece(L("nat"),3,5));
-    S("station")  = num(strpiece(L("nat"),6,9));
-    "phones.txt"<<"Phone Number: +"<<L("cc")<<" "<<L("nat")<<"\n";
+    S.country_code = L.cc;
+    S.area     = num(strpiece(L.nat,0,2));
+    S.prefix   = num(strpiece(L.nat,3,5));
+    S.station  = num(strpiece(L.nat,6,9));
+    "phones.txt"<<"Phone Number: +"<<L.cc<<" "<<L.nat<<"\n";
 } else {
-    S("country_code")    = num(L("cc"));
-    S("national_number") = L("nat");
-    S("type")            = "international";
-    L("cname") = CountryName(L("cc"));
-    if (L("cname")) S("country") = L("cname");
-    "phones.txt"<<"Phone Number: +"<<L("cc")<<" "<<L("nat")<<"\n";
+    S.country_code    = num(L.cc);
+    S.national_number = L.nat;
+    S.type            = "international";
+    L.cname = CountryName(L.cc);
+    if (L.cname) S.country = L.cname;
+    "phones.txt"<<"Phone Number: +"<<L.cc<<" "<<L.nat<<"\n";
 }
 single();
 

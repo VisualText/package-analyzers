@@ -9,9 +9,9 @@
 @PATH _ROOT _ADDRESSZONE
 
 @POST
-N("part1",1)=1;
-N("part2",3)=1;
-N("pin",1)=1;
+N1.part1=1;
+N3.part2=1;
+N1.pin=1;
 single();
 @RULES
 _pincode <-
@@ -21,13 +21,13 @@ _pincode <-
 	@@
 
 @CHECK
-if(strlength(N("$text",1))>=5&&strlength(N("$text",1))<=7)
+if(strlength(N1.$text)>=5&&strlength(N1.$text)<=7)
 succeed();
 else
 fail();
 @POST
-N("pin")=1;
-"output.txt" << N("$text",1)<<" "<<strlength(N("$text",1)) << "\n";
+N.pin=1;
+"output.txt" << N1.$text<<" "<<strlength(N1.$text) << "\n";
 single();
 @RULES
 _pincode <-

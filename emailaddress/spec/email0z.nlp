@@ -10,7 +10,7 @@
 @NODES _EMAILZONE
 
 @POST
-pnrename(N(1),"_email");
+pnrename(N1,"_email");
 
 @RULES
 _xNIL <-

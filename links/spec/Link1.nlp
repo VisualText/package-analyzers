@@ -10,7 +10,7 @@
 @PRE
 <1,1> var("link");
 @POST
-pnrename(N(1),"_conlink");
+pnrename(N1,"_conlink");
 @RULES
 _xNIL <-
 	_LINKZONE	### (1)

@@ -10,5 +10,5 @@
 
 # G("kb") = getconcept(findroot(),"kb");
 # SaveKB("mykb.kbb",G("kb"),2);
-G("email") = getconcept(findroot(),"Emailaddrs");
+G.email = getconcept(findroot(),"Emailaddrs");
 @@CODE

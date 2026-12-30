@@ -8,17 +8,17 @@
 @PATH _ROOT _conlink _link
 
 @POST
-X("domain",3)=N("$text",1);
-X("tld",3)=N("domain",2);
-if(N("country",2))
+X3.domain=N1.$text;
+X3.tld=N2.domain;
+if(N2.country)
 {
-X("country",3)=N("country",2);
+X3.country=N2.country;
 }
-if(N("countryname",2))
+if(N2.countryname)
 {
-	X("countryname",3)=N("countryname",2);
+	X3.countryname=N2.countryname;
 }
-X("pagepath",3)=N("$text",4);
+X3.pagepath=N4.$text;
 
 @RULES
 _nameofsite <-																			### (2)
