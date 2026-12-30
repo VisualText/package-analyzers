@@ -10,8 +10,8 @@
 @PATH _ROOT _EMAILZONE _emailx
 @POST
 
-X("local",3)= pnvar(N(1),"local");
-X("domainname")=pnvar(N(1),"domainname");
+X3.local= pnvar(N1,"local");
+X.domainname=pnvar(N1,"domainname");
 splice(1,1);
 @RULES
 	_emailn <-	

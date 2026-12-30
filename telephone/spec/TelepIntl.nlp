@@ -18,7 +18,7 @@
 
 # Leave country code 1 (US/Canada) to the NANP passes.
 @CHECK
-if (num(N("$text",2)) == 1)
+if (num(N2.$text) == 1)
     fail();
 else
     succeed();
@@ -28,12 +28,12 @@ else
 # National number is captured as a single wild so internal spacing
 # is preserved; the leading separator is consumed by element (3).
 @POST
-S("country_code")    = num(N("$text",2));
-S("national_number") = N("$text",4);
-S("type")            = "international";
-L("cname") = CountryName(N("$text",2));
-if (L("cname")) S("country") = L("cname");
-"phones.txt"<<"Phone Number: +"<<N("$text",2)+" "+N("$text",4)<<"\n";
+S.country_code    = num(N2.$text);
+S.national_number = N4.$text;
+S.type            = "international";
+L.cname = CountryName(N2.$text);
+if (L.cname) S.country = L.cname;
+"phones.txt"<<"Phone Number: +"<<N2.$text+" "+N4.$text<<"\n";
 single();
 
 @RULES

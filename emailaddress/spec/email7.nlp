@@ -10,8 +10,8 @@
 @NODES _EMAILZONE
 
 @POST
-N("con",1) = MakeCountCon(G("email"),"email");
-AddAttrs(N(1));
+N1.con = MakeCountCon(G.email,"email");
+AddAttrs(N1);
 
 @RULES
 _xNIL <-

@@ -12,7 +12,7 @@
 <1,1> var("address");
 
 @POST
-N("starting",2)=1;
+N2.starting=1;
 @RULES
 _xNIL <-
 	_xWILD [min=1 max=0 match=(_xALPHA)]	### (1)
@@ -20,7 +20,7 @@ _xNIL <-
 	@@
 
 @POST
-N("starting",1)=1;
+N1.starting=1;
 
 @RULES
 _xNIL <-
@@ -28,12 +28,12 @@ _xNIL <-
 	_xNUM							### (2)
 	@@
 @CHECK
-if(pnvar(N(1),"part1")||pnvar(N(1),"part2")||pnvar(N(1),"pin"))
+if(pnvar(N1,"part1")||pnvar(N1,"part2")||pnvar(N1,"pin"))
 fail();
 else
 succeed();
 @POST
-N("starting",1)=1;
+N1.starting=1;
 @RULES
 _xNIL <-
 	_xNUM

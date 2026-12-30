@@ -9,7 +9,7 @@
 @NODES _EMAIL_ZONE
 
 @POST
-N("ec1") = 1;
+N.ec1 = 1;
 @RULES
 _xNIL <-
 	_xWILD [one match=(\. \- \_ \$ \* \' \( \) \! \# \% \& \+ \/ \= \? \^ \_ \{ \| \} \~)]	### (2)

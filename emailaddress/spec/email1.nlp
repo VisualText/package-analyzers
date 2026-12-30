@@ -9,16 +9,16 @@
 @NODES _EMAILZONE
 
 @CHECK
-if((pnvar(N(6),"country")||pnvar(N(6),"domain"))&&pnvar(N(8),"country"))
+if((pnvar(N6,"country")||pnvar(N6,"domain"))&&pnvar(N8,"country"))
 succeed();
 else
 fail();
 @POST
-S("local")=N("$text",2);
-S("domainname")= N("$text",4);
-S("tld")=N("$text",6);
-S("cd")=N("$text",8);
-S("country")=N("country",8);
+S.local=N2.$text;
+S.domainname= N4.$text;
+S.tld=N6.$text;
+S.cd=N8.$text;
+S.country=N8.country;
 single();
 
 @RULES
@@ -34,10 +34,10 @@ _email <-
 	@@
 
 @POST
-S("local")=N("$text",2);
-S("domainname")= N("$text",4)+"."+N("$text",6)+"."+N("$text",8);
-S("non")=1;
-CheckMore(N(8));
+S.local=N2.$text;
+S.domainname= N4.$text+"."+N6.$text+"."+N8.$text;
+S.non=1;
+CheckMore(N8);
 single();
 @RULES
 _email <-
@@ -51,14 +51,14 @@ _email <-
 	_xALPHA														### (8)
 	@@
 @CHECK
-if(pnvar(N(6),"country")||pnvar(N(6),"domain"))
+if(pnvar(N6,"country")||pnvar(N6,"domain"))
 succeed();
 else
 fail();
 @POST
-S("local")=N("$text",2);
-S("dn")= N("$text",4);
-S("tld")=N("$text",6);
+S.local=N2.$text;
+S.dn= N4.$text;
+S.tld=N6.$text;
 single();
 @RULES
 _email <-
@@ -71,16 +71,16 @@ _email <-
 	@@
 ##
 @CHECK
-if((pnvar(N(8),"country")||pnvar(N(8),"domain"))&&pnvar(N(12),"country"))
+if((pnvar(N8,"country")||pnvar(N8,"domain"))&&pnvar(N12,"country"))
 succeed();
 else
 fail();
 @POST
-S("domainname")= N("$text",4);
-S("tld")=N("$text",8);
-S("cd")=N("$text",12);
-S("country")=N("country",12);
-S("nop")=1;
+S.domainname= N4.$text;
+S.tld=N8.$text;
+S.cd=N12.$text;
+S.country=N12.country;
+S.nop=1;
 single();
 
 @RULES
@@ -102,8 +102,8 @@ _email <-
 
 
 @POST
-S("domainname")= N("$text",4)+"."+N("$text",8)+"."+N("$text",12);
-S("nor")=1;
+S.domainname= N4.$text+"."+N8.$text+"."+N12.$text;
+S.nor=1;
 single();
 
 @RULES
@@ -123,15 +123,15 @@ _email <-
 	@@
 
 @CHECK
-if(pnvar(N(8),"country")||pnvar(N(8),"domain"))
+if(pnvar(N8,"country")||pnvar(N8,"domain"))
 succeed();
 else
 fail();
 @POST
 
-S("dn")= N("$text",4);
-S("tld")=N("$text",8);
-S("nox")=1;
+S.dn= N4.$text;
+S.tld=N8.$text;
+S.nox=1;
 single();
 @RULES
 _email <-

@@ -10,8 +10,8 @@
 
 @POST
 splice(1,1);
-pnrename(X(3),"_email");
-X("spec",3)=1;
+pnrename(X3,"_email");
+X3.spec=1;
 
 @RULES
 _emailn <-	

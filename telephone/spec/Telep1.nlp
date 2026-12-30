@@ -13,10 +13,10 @@
 <6,6> length(4);
 
 @POST
-S("area") = num(N("$text",2));
-S("prefix") = num(N("$text",4));
-S("station") = num(N("$text",6));
-"phones.txt"<<"Phone Number: "<<N("$text",2)+" "+N("$text",4)+" "+N("$text",6)<<"\n";
+S.area = num(N2.$text);
+S.prefix = num(N4.$text);
+S.station = num(N6.$text);
+"phones.txt"<<"Phone Number: "<<N2.$text+" "+N4.$text+" "+N6.$text<<"\n";
 single();
 
 @RULES
@@ -35,10 +35,10 @@ _telephone <-
 <6,6> length(4);
 
 @POST
-S("area") = num(N("$text",2));
-S("prefix") = num(N("$text",4));
-S("station") = num(N("$text",6));
-"phones.txt"<<"Phone Number: "<<N("$text",2)+" "+N("$text",4)+" "+N("$text",6)<<"\n";
+S.area = num(N2.$text);
+S.prefix = num(N4.$text);
+S.station = num(N6.$text);
+"phones.txt"<<"Phone Number: "<<N2.$text+" "+N4.$text+" "+N6.$text<<"\n";
 single();
 
 @RULES
@@ -57,10 +57,10 @@ _telephone <-
 <6,6> length(5);
 
 @POST
-S("area") = num(N("$text",2));
-S("prefix") = num(N("$text",4));
-S("station") = num(N("$text",6));
-"phones.txt"<<"Phone Number: "<<N("$text",2)+" "+N("$text",4)+" "+N("$text",6)<<"\n";
+S.area = num(N2.$text);
+S.prefix = num(N4.$text);
+S.station = num(N6.$text);
+"phones.txt"<<"Phone Number: "<<N2.$text+" "+N4.$text+" "+N6.$text<<"\n";
 single();
 
 @RULES
@@ -73,19 +73,19 @@ _telephone <-
     _xNUM								### (6)
     @@
 @POST
-L("len") = strlength(N("$text",2));
-if (10 <= L("len") && L("len") <= 12) {
-    if (N("$text",1)) {
-        S("area") = num(strpiece(N("$text",2),1,3));
-        S("prefix") = num(strpiece(N("$text",2),4,6));
-        S("station") = num(strpiece(N("$text",2),7,10));
+L.len = strlength(N2.$text);
+if (10 <= L.len && L.len <= 12) {
+    if (N1.$text) {
+        S.area = num(strpiece(N2.$text,1,3));
+        S.prefix = num(strpiece(N2.$text,4,6));
+        S.station = num(strpiece(N2.$text,7,10));
     } else {
-        S("area") = num(strpiece(N("$text",2),0,2));
-        S("prefix") = num(strpiece(N("$text",2),3,5));
-        S("station") = num(strpiece(N("$text",2),6,9));
+        S.area = num(strpiece(N2.$text,0,2));
+        S.prefix = num(strpiece(N2.$text,3,5));
+        S.station = num(strpiece(N2.$text,6,9));
     }
-    "phones.txt"<<"Phone Number: "<<N("$text",2)<<"\n";
-    S("type")="mobile";
+    "phones.txt"<<"Phone Number: "<<N2.$text<<"\n";
+    S.type="mobile";
     single();
 }
 
@@ -99,10 +99,10 @@ _telephone <-
 <4,4> length(4);
  
 @POST
-S("area") = num(N("$text",2));
-S("station") = num(N("$text",4));
-S("type")="landline";
-"phones.txt"<<"Phone Number: "<<N("$text",2)+" "+N("$text",4)<<"\n";
+S.area = num(N2.$text);
+S.station = num(N4.$text);
+S.type="landline";
+"phones.txt"<<"Phone Number: "<<N2.$text+" "+N4.$text<<"\n";
 single();
  
 @RULES
@@ -119,10 +119,10 @@ _telephone <-
 <5,5> length(4);
 
 @POST
-S("area") = num(N("$text",1));
-S("prefix") = num(N("$text",3));
-S("station") = num(N("$text",5));
-"phones.txt"<<"Phone Number: "<<N("$text",1)+" "+N("$text",3)+" "+N("$text",5)<<"\n";
+S.area = num(N1.$text);
+S.prefix = num(N3.$text);
+S.station = num(N5.$text);
+"phones.txt"<<"Phone Number: "<<N1.$text+" "+N3.$text+" "+N5.$text<<"\n";
 single();
 
 @RULES
@@ -139,10 +139,10 @@ _telephone <-
 <5,5> length(4);
 
 @POST
-S("area") = num(N("$text",1));
-S("prefix") = num(N("$text",3));
-S("station") = num(N("$text",5));
-"phones.txt"<<"Phone Number: "<<N("$text",1)+" "+N("$text",3)+" "+N("$text",5)<<"\n";
+S.area = num(N1.$text);
+S.prefix = num(N3.$text);
+S.station = num(N5.$text);
+"phones.txt"<<"Phone Number: "<<N1.$text+" "+N3.$text+" "+N5.$text<<"\n";
 single();
 
 @RULES
@@ -160,10 +160,10 @@ _telephone <-
 <5,5> length(5);
 
 @POST
-S("area") = num(N("$text",1));
-S("prefix") = num(N("$text",3));
-S("station") = num(N("$text",5));
-"phones.txt"<<"Phone Number: "<<N("$text",1)+" "+N("$text",3)+" "+N("$text",5)<<"\n";
+S.area = num(N1.$text);
+S.prefix = num(N3.$text);
+S.station = num(N5.$text);
+"phones.txt"<<"Phone Number: "<<N1.$text+" "+N3.$text+" "+N5.$text<<"\n";
 single();
 
 @RULES

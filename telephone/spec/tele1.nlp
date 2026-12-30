@@ -7,8 +7,8 @@
 ###############################################
 @PATH _ROOT _LINE
 @POST
-N("con",1) = MakeCountCon((G("telephone"),"telephone");
-AddAttrs(N(1));
+N1.con = MakeCountCon((G.telephone,"telephone");
+AddAttrs(N1);
 @RULES
 _xNIL <-
     _telephone

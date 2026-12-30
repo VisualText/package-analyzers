@@ -11,7 +11,7 @@
 @PRE
 <1,1> var("ispart");
 @POST
-X("domain",3)=N("$text",1);
+X3.domain=N1.$text;
 
 single();
 @RULES

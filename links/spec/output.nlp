@@ -8,6 +8,6 @@
 
 @CODE
 
-JsonKB("output.json",G("links"));
+JsonKB("output.json",G.links);
 
 @@CODE

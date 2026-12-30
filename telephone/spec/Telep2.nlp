@@ -9,8 +9,8 @@
 @NODES _TELEPHONEZONE
 
 @POST
-N("con",1)= MakeCountCon(G("telephone"),"telephones");
-AddAttrs(N(1));
+N1.con= MakeCountCon(G.telephone,"telephones");
+AddAttrs(N1);
 
 @RULES
 _xNIL <-

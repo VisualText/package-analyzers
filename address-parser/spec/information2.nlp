@@ -10,9 +10,9 @@
 @PRE
 <1,1> var("usps");
 @POST
-X("streetsuff",2)=N("usps",1);
-X("streettype",2)=N("$text",1);
-StreetName(N(1),X(2));
+X2.streetsuff=N1.usps;
+X2.streettype=N1.$text;
+StreetName(N1,X2);
 @RULES
 _xNIL <-
 	_xALPHA	### (1)

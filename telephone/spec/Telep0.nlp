@@ -22,11 +22,11 @@
 <8,8> length(4);
 
 @POST
-S("country_code") = N("$text",2);
-S("area")    = num(N("$text",4));
-S("prefix")  = num(N("$text",6));
-S("station") = num(N("$text",8));
-"phones.txt"<<"Phone Number: "<<N("$text",4)+" "+N("$text",6)+" "+N("$text",8)<<"\n";
+S.country_code = N2.$text;
+S.area    = num(N4.$text);
+S.prefix  = num(N6.$text);
+S.station = num(N8.$text);
+"phones.txt"<<"Phone Number: "<<N4.$text+" "+N6.$text+" "+N8.$text<<"\n";
 single();
 
 @RULES
@@ -49,11 +49,11 @@ _telephone <-
 <8,8> length(4);
 
 @POST
-S("country_code") = N("$text",2);
-S("area")    = num(N("$text",4));
-S("prefix")  = num(N("$text",6));
-S("station") = num(N("$text",8));
-"phones.txt"<<"Phone Number: "<<N("$text",4)+" "+N("$text",6)+" "+N("$text",8)<<"\n";
+S.country_code = N2.$text;
+S.area    = num(N4.$text);
+S.prefix  = num(N6.$text);
+S.station = num(N8.$text);
+"phones.txt"<<"Phone Number: "<<N4.$text+" "+N6.$text+" "+N8.$text<<"\n";
 single();
 
 @RULES

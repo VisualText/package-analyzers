@@ -9,9 +9,9 @@
 @PATH _ROOT _address
 
 @POST
-X("routenum",2) = N("$text",2)+" "+N("$text",3);
-X("boxnum",2) = N("$text",5)+" "+N("$text",6);
-X("type",2) = "RuralRoute";
+X2.routenum = N2.$text+" "+N3.$text;
+X2.boxnum = N5.$text+" "+N6.$text;
+X2.type = "RuralRoute";
 
 @RULES
 _ruralroute <-
@@ -24,9 +24,9 @@ _ruralroute <-
 	@@
 
 @POST
-X("hcnum",2) =N("$text",2)+" "+N("$text",3);
-X("boxnum") =  N("$text",5)+" "+N("$text",6);
-X("type",2) =  "HighwayContract";
+X2.hcnum =N2.$text+" "+N3.$text;
+X.boxnum =  N5.$text+" "+N6.$text;
+X2.type =  "HighwayContract";
 
 @RULES
 _highwayContract <-
@@ -39,8 +39,8 @@ _highwayContract <-
 	@@
 
 @POST
-X("boxnum",2) = N("$text",2)+" "+N("$text",3);
-X("type",2) = "post"
+X2.boxnum = N2.$text+" "+N3.$text;
+X2.type = "post"
 
 @RULES
 _postbox <-
@@ -53,10 +53,10 @@ _postbox <-
 @PRE
 <1,1> var("state");
 @POST
-X("state",2)=N("state",1);
-if(strequal(str(N("abbrev",1)),"ne"))
-N("direction")=0;
-FindCity(N(1),X(2));
+X2.state=N1.state;
+if(strequal(str(N1.abbrev),"ne"))
+N.direction=0;
+FindCity(N1,X2);
 
 @RULES
 _xNIL <-
@@ -66,8 +66,8 @@ _xNIL <-
 @PRE
 <1,1> var("abbrev");
 @POST
-X("state",2)=N("$text",1);
-FindCity(N(1),X(2));
+X2.state=N1.$text;
+FindCity(N1,X2);
 
 @RULES
 _xNIL <-
@@ -78,8 +78,8 @@ _xNIL <-
 @PRE
 <1,1> var("abbrev");
 @POST
-X("state",2)=N("$text",1);
-FindCity(N(1),X(2));
+X2.state=N1.$text;
+FindCity(N1,X2);
 
 
 @RULES

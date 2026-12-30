@@ -14,9 +14,9 @@
 @PRE
 <3,3> varz("nox");
 @POST
-S("local")=N("$text",2);
-S("dn")= N("dn",3);
-S("tld")=N("tld",3);
+S.local=N2.$text;
+S.dn= N3.dn;
+S.tld=N3.tld;
 single();
 @RULES
 _emails <-
@@ -31,8 +31,8 @@ _emails <-
 @PRE
 <3,3> var("nor");
 @POST
-S("local")=N("$text",2);
-S("domainname")=N("domainname",3);
+S.local=N2.$text;
+S.domainname=N3.domainname;
 single();
 @RULES
 _emails <-
@@ -47,12 +47,12 @@ _emails <-
 @PRE
 <3,3> var("nop");
 @POST
-S("local")=N("$text",2);
-S("domainname")=N("domainname",3);
-S("dn")= N("dn",3);
-S("tld")=N("tld",3);
-S("cd")=N("cd",3);
-S("country")=N("country",3);
+S.local=N2.$text;
+S.domainname=N3.domainname;
+S.dn= N3.dn;
+S.tld=N3.tld;
+S.cd=N3.cd;
+S.country=N3.country;
 single();
 @RULES
 _emails <-

@@ -10,7 +10,7 @@
 
 @POST
 splice(1,1);
-L("et")=pnrename(X(3),"_email");
+L.et=pnrename(X3,"_email");
 @RULES
 _newem <-
 	_email### (1)

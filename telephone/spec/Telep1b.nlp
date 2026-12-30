@@ -16,10 +16,10 @@
 <3,3> length(4);
 
 @POST
-S("prefix") = num(N("$text",1));
-S("station") = num(N("$text",3));
-S("type") = "landline";
-"phones.txt"<<"Phone Number: "<<N("$text",1)+" "+N("$text",3)<<"\n";
+S.prefix = num(N1.$text);
+S.station = num(N3.$text);
+S.type = "landline";
+"phones.txt"<<"Phone Number: "<<N1.$text+" "+N3.$text<<"\n";
 single();
 
 @RULES

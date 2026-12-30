@@ -9,7 +9,7 @@
 @PATH _ROOT _conlink
 
 @POST
-"Resume Links.txt"<<"Links "<<N("$text",2)+N("$text",3)+N("$text",4)<<"\n";
+"Resume Links.txt"<<"Links "<<N2.$text+N3.$text+N4.$text<<"\n";
 single();
 @RULES
 _link <-
